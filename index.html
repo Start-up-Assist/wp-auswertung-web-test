@@ -14,6 +14,11 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Auswertungen der Ressourcensteuerung">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Damit Chrome die Seite als App installieren kann. Offline läuft sie
+       damit noch nicht, dafür fehlt ein Service Worker (Nr. 39). -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#17406D">
   <title>WP Auswertung</title>
 </head>
 <body>
