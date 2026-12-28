@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <base href="/wp-auswertung-web-test/">
+  <meta charset="UTF-8">
+  <!--
+    Der Browser darf nur mit der eigenen Adresse sprechen. Damit ist auch
+    technisch ausgeschlossen, dass Daten aus der geöffneten Datei an einen
+    fremden Server gehen oder etwas von dort nachgeladen wird.
+    blob: braucht die Dateiauswahl zum Lesen der gewählten Datei.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Auswertungen der Ressourcensteuerung">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>WP Auswertung</title>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
