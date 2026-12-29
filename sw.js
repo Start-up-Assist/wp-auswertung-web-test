@@ -2,7 +2,7 @@
 // Erzeugt von tool/offline_vorbereiten.py, nicht von Hand ändern.
 // Die Daten der Nutzenden liegen nicht hier, siehe app/lib/dateiablage.dart.
 const VORSATZ = 'wp-auswertung-app-';
-const STAND = 'ede880ee0cd3';
+const STAND = '56887b93783a';
 const DATEIEN = [
 "assets/AssetManifest.bin",
 "assets/AssetManifest.bin.json",
@@ -24,7 +24,7 @@ const DATEIEN = [
 "canvaskit/canvaskit.wasm",
 "canvaskit/chromium/canvaskit.js",
 "canvaskit/chromium/canvaskit.wasm",
-"favicon.svg",
+"favicon.png",
 "flutter.js",
 "flutter_bootstrap.js",
 "icons/Icon-192.png",

@@ -143670,7 +143670,7 @@ n.push(new A.b9(B.ie,A.d7(A.b([A.bd(r.a,q,q,q,B.eH,q,q),A.bd(r.b,q,q,q,q,q,q),A.
 n.push(new A.dC(B.hU,q,q,A.bbQ(B.a7h,B.bld,new A.aIN(a)),q))
 return A.wr(p,q,A.j3(!0,new A.dC(B.hT,q,q,new A.cH(B.a01,A.HW(n,B.a5k,q,!1),q),q),B.aD,!0),q,!0,q,q,!0,q,q)}}
 A.aIN.prototype={
-$0(){return A.bCa("\xa9 2026 Start-up-Assist HHR UG (haftungsbeschr\xe4nkt)","WP - RessourcenAuswertung","0.9.12",this.a)},
+$0(){return A.bCa("\xa9 2026 Start-up-Assist HHR UG (haftungsbeschr\xe4nkt)","WP - RessourcenAuswertung","0.9.13",this.a)},
 $S:0}
 A.qE.prototype={
 av(){return new A.aaE()}}
@@ -157012,7 +157012,7 @@ B.bkX=new A.bf("MA",null,B.qK,null,null,null,null,null,null)
 B.b8w=new A.b9(B.a5a,B.bkX,null)
 B.a5m=new A.ar(16,8,16,16)
 B.YB=new A.x(!0,B.em,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.bl6=new A.bf("WP - RessourcenAuswertung 0.9.12",null,B.YB,null,null,null,null,null,null)
+B.bl6=new A.bf("WP - RessourcenAuswertung 0.9.13",null,B.YB,null,null,null,null,null,null)
 B.b8x=new A.b9(B.a5m,B.bl6,null)
 B.a57=new A.ar(0,8,0,0)
 B.blC=new A.bf("Bei den Beispieldaten ist das Kennwort \u201eBeispiel\u201c.",null,null,null,null,null,null,null,null)
@@ -157201,7 +157201,7 @@ B.bcs=new A.nc(B.aT,B.aa,B.am,B.aG,null,B.av,null,0,B.aV2,null)
 B.bnJ=new A.Ci(52,null)
 B.xC=new A.x(!0,B.d7,null,null,null,null,18,B.cV,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.bkS=new A.bf("WP - RessourcenAuswertung",null,B.xC,null,null,null,null,null,null)
-B.bll=new A.bf("Version 0.9.12",null,null,null,null,null,null,null,null)
+B.bll=new A.bf("Version 0.9.13",null,null,null,null,null,null,null,null)
 B.awT=s([B.bkS,B.bll],t.p)
 B.a3u=new A.yO(B.aC,B.aa,B.am,B.bn,null,B.av,null,0,B.awT,null)
 B.a5Q=new A.o9(1,B.hf,B.a3u,null)
@@ -157934,7 +157934,7 @@ B.blr=new A.bf("Wirklich l\xf6schen",null,null,null,null,null,null,null,null)
 B.YF=new A.bf("Schlie\xdfen",null,null,null,null,null,null,null,null)
 B.blw=new A.bf("Alle abw\xe4hlen",null,null,null,null,null,null,null,null)
 B.blx=new A.bf("Vergessen? Auf das erste Kennwort zur\xfccksetzen",null,null,null,null,null,null,null,null)
-B.bly=new A.bf("Testversion 0.9.12",null,B.hK,null,null,null,null,null,null)
+B.bly=new A.bf("Testversion 0.9.13",null,B.hK,null,null,null,null,null,null)
 B.blz=new A.bf("\xc4ndern",null,null,null,null,null,null,null,null)
 B.blB=new A.bf("Das neue Kennwort gilt nur auf diesem Ger\xe4t.",null,null,null,null,null,null,null,null)
 B.bsw=new A.aId(0,"system")
