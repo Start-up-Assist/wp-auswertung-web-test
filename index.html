@@ -14,8 +14,8 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Auswertungen der Ressourcensteuerung">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <!-- Damit Chrome die Seite als App installieren kann. Offline läuft sie
-       damit noch nicht, dafür fehlt ein Service Worker (Nr. 39). -->
+  <!-- Damit Chrome die Seite als App installieren kann. Den Start ohne
+       Internet ergänzt tool/offline_vorbereiten.py nach dem Build. -->
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="theme-color" content="#17406D">
@@ -23,5 +23,26 @@
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Start ohne Internet (sw.js). Bei jedem Start und jeder Rückkehr zur App
+    // wird nach einer neuen Fassung gefragt. Ist sie da, lädt die Seite kurz
+    // nach dem Start von selbst neu, sonst erst beim nächsten Start. Datei,
+    // Anmeldung und gespeicherte Filter bleiben dabei erhalten.
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      var start = Date.now();
+      var hatteFassung = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hatteFassung && Date.now() - start < 8000) window.location.reload();
+        hatteFassung = true;
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function (r) {
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') r.update().catch(function () {});
+          });
+        }).catch(function (e) { console.warn('Start ohne Internet nicht möglich', e); });
+      });
+    }
+  </script>
 </body>
 </html>
