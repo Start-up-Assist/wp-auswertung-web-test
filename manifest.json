@@ -1,6 +1,6 @@
 {
-    "name": "WP Auswertung",
-    "short_name": "WP Auswertung",
+    "name": "WP - RessourcenAuswertung",
+    "short_name": "WP - RessourcenAuswertung",
     "description": "Auswertungen der Ressourcensteuerung",
     "lang": "de",
     "start_url": ".",
