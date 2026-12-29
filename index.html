@@ -7,9 +7,10 @@
     Der Browser darf nur mit der eigenen Adresse sprechen. Damit ist auch
     technisch ausgeschlossen, dass Daten aus der geöffneten Datei an einen
     fremden Server gehen oder etwas von dort nachgeladen wird.
-    blob: braucht die Dateiauswahl zum Lesen der gewählten Datei.
+    blob: brauchen die Dateiauswahl zum Lesen der gewählten Datei und das
+    Drucken eines PDF (unsichtbarer Rahmen mit dem fertigen PDF).
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src blob:; object-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="description" content="Auswertungen der Ressourcensteuerung">
@@ -22,6 +23,27 @@
   <title>WP - RessourcenAuswertung</title>
 </head>
 <body>
+  <!--
+    PDF-Vorschau: pdf.js liegt bei der App (pdfjs/), sonst lüde es ein fremder
+    Server. Die Fassung muss zum Paket printing passen, siehe README.
+
+    Das Paket fragt und lädt pdf.js über eval, das die Regel oben verbietet.
+    Statt sie zu lockern, beantwortet diese Funktion genau diese zwei Aufrufe.
+    Alle anderen gehen weiter an eval und scheitern dort an der Regel.
+  -->
+  <script>
+    var echtesEval = window.eval;
+    window.eval = function (text) {
+      if (text.startsWith('typeof pdfjsLib')) return window.pdfjsLib !== undefined;
+      if (text.includes('import("') && text.includes('pdf.min.mjs')) {
+        return import('./pdfjs/pdf.min.mjs').then(function (m) {
+          m.GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.min.mjs';
+          window.pdfjsLib = m;
+        });
+      }
+      return echtesEval(text);
+    };
+  </script>
   <script src="flutter_bootstrap.js" async></script>
   <script>
     // Start ohne Internet (sw.js). Bei jedem Start und jeder Rückkehr zur App

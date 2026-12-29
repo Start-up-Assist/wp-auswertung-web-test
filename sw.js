@@ -2,12 +2,13 @@
 // Erzeugt von tool/offline_vorbereiten.py, nicht von Hand ändern.
 // Die Daten der Nutzenden liegen nicht hier, siehe app/lib/dateiablage.dart.
 const VORSATZ = 'wp-auswertung-app-';
-const STAND = 'a72e70c54264';
+const STAND = '2ef938c26dd6';
 const DATEIEN = [
 "assets/AssetManifest.bin",
 "assets/AssetManifest.bin.json",
 "assets/FontManifest.json",
 "assets/NOTICES",
+"assets/assets/LIZENZ_pdfjs.txt",
 "assets/assets/beispieldaten.json",
 "assets/assets/logo.png",
 "assets/assets/logo_wendepunkt.png",
@@ -34,6 +35,9 @@ const DATEIEN = [
 "./",
 "main.dart.js",
 "manifest.json",
+"pdfjs/LICENSE.txt",
+"pdfjs/pdf.min.mjs",
+"pdfjs/pdf.worker.min.mjs",
 "version.json"
 ];
 
