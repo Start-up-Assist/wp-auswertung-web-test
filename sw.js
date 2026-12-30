@@ -2,7 +2,7 @@
 // Erzeugt von tool/offline_vorbereiten.py, nicht von Hand ändern.
 // Die Daten der Nutzenden liegen nicht hier, siehe app/lib/dateiablage.dart.
 const VORSATZ = 'wp-auswertung-app-';
-const STAND = 'd416bc6fa9a9';
+const STAND = '4ab7ee9a349d';
 const DATEIEN = [
 "assets/AssetManifest.bin",
 "assets/AssetManifest.bin.json",
@@ -40,6 +40,8 @@ const DATEIEN = [
 "pdfjs/pdf.worker.min.mjs",
 "version.json"
 ];
+// Handbuch: eigene Ablage, die eine neue Fassung der App übersteht.
+const HILFE = 'wp-auswertung-hilfe';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -68,9 +70,30 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const anfrage = event.request;
   if (anfrage.method !== 'GET' || !anfrage.url.startsWith(self.registration.scope)) return;
+  if (new URL(anfrage.url).pathname.includes('/hilfe/')) {
+    event.respondWith(hilfe(anfrage));
+    return;
+  }
   const ziel = anfrage.mode === 'navigate' ? './' : anfrage;
   event.respondWith((async () => {
     const c = await caches.open(VORSATZ + STAND);
     return (await c.match(ziel, {ignoreSearch: true})) || fetch(anfrage);
   })());
 });
+
+// Immer erst beim Server nachfragen, damit ein neues Handbuch ankommt. Ohne
+// Internet oder bei einem Fehler gilt die zuletzt geladene Fassung.
+async function hilfe(anfrage) {
+  const c = await caches.open(HILFE);
+  let antwort;
+  try {
+    antwort = await fetch(anfrage, {cache: 'no-cache'});
+    if (antwort.ok && (antwort.headers.get('content-type') || '').includes('pdf')) {
+      await c.put(anfrage.url, antwort.clone());
+      return antwort;
+    }
+  } catch (e) {
+    antwort = Response.error();
+  }
+  return (await c.match(anfrage.url)) || antwort;
+}
