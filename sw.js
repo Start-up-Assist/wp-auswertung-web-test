@@ -2,7 +2,7 @@
 // Erzeugt von tool/offline_vorbereiten.py, nicht von Hand ändern.
 // Die Daten der Nutzenden liegen nicht hier, siehe app/lib/dateiablage.dart.
 const VORSATZ = 'wp-auswertung-app-';
-const STAND = '303d9a4d8007';
+const STAND = '2b6599550b5b';
 const DATEIEN = [
 "assets/AssetManifest.bin",
 "assets/AssetManifest.bin.json",
